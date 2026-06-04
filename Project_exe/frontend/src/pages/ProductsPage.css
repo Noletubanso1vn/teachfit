@@ -1,0 +1,469 @@
+﻿/* ============================================================
+   ProductsPage Styles — dark navy + gold theme
+   ============================================================ */
+
+.pp-page {
+  min-height: 100vh;
+  background: #f6f8fc;
+  color: #1f2f46;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.pp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #deebf8;
+}
+
+.pp-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pp-nav-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.pp-nav-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #42a5f5;
+}
+
+.pp-nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pp-btn-back {
+  padding: 8px 18px;
+  background: #ffffff;
+  color: #1470d4;
+  border: 1px solid #cfe2f7;
+  border-radius: 22px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pp-btn-back:hover {
+  background: #eef5ff;
+  color: #0f62b8;
+}
+
+.pp-btn-chat {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #8dd5ff, #56b0ff);
+  color: #ffffff;
+  border: none;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pp-btn-chat:hover {
+  background: linear-gradient(135deg, #9edfff, #63b9ff);
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.pp-hero {
+  text-align: center;
+  padding: 52px 24px 32px;
+}
+
+.pp-hero-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  user-select: none;
+}
+
+.pp-hero-sub {
+  font-size: 15px;
+  color: #6f859f;
+  margin: 0;
+  user-select: none;
+}
+
+/* ── Filters ──────────────────────────────────────────────── */
+.pp-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 160px 28px;
+  flex-wrap: wrap;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pp-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid #d4e4f6;
+  border-radius: 10px;
+  color: #1f2f46;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.pp-search::placeholder {
+  color: #8ca0b6;
+}
+
+.pp-search:focus {
+  border-color: #42a5f5;
+  box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.14);
+}
+
+.pp-select {
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1px solid #d4e4f6;
+  border-radius: 10px;
+  color: #1f2f46;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.pp-select option {
+  background: #ffffff;
+  color: #1f2f46;
+}
+
+.pp-count {
+  font-size: 13px;
+  color: #5f7897;
+  white-space: nowrap;
+}
+
+.pp-cart-link {
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 1px solid #bdd8f8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1470d4;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pp-cart-link:hover {
+  background: #eef5ff;
+}
+
+.pp-notice {
+  max-width: 1600px;
+  margin: -8px auto 16px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(235, 244, 255, 0.95);
+  color: #0d2b6e;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(20, 112, 212, 0.22);
+}
+
+/* ── Loading / Empty ──────────────────────────────────────── */
+.pp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.pp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #42a5f5;
+  border-radius: 50%;
+  animation: pp-spin 0.8s linear infinite;
+}
+
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pp-empty {
+  text-align: center;
+  padding: 80px 0;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pp-empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+/* ── Product Grid ─────────────────────────────────────────── */
+.pp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  padding: 0 160px 60px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.pp-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.22s,
+    box-shadow 0.25s;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.pp-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1470d4, #42a5f5);
+  border-radius: 18px 18px 0 0;
+}
+
+.pp-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 50px rgba(20, 112, 212, 0.28);
+}
+
+.pp-card-thumb {
+  height: 170px;
+  background: linear-gradient(135deg, #ebf4ff 0%, #dbeafe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #e8f0fe;
+}
+
+.pp-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-card-no-img {
+  font-size: 52px;
+  opacity: 0.55;
+}
+
+.pp-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pp-card-cat {
+  font-size: 10px;
+  font-weight: 800;
+  color: #1470d4;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 7px;
+}
+
+.pp-card-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0d2b6e;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pp-card-specs {
+  font-size: 11.5px;
+  color: #607090;
+  margin: 0 0 14px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pp-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.pp-card-btn {
+  border: 1px solid #d5e6ff;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f6faff;
+  color: #104d96;
+}
+
+.pp-card-btn:hover {
+  transform: translateY(-1px);
+}
+
+.pp-card-btn-cart:hover {
+  background: #e7f2ff;
+  border-color: #91bff5;
+}
+
+.pp-card-btn-compare {
+  background: #ebf4ff;
+  border-color: #b6d6ff;
+}
+
+.pp-card-btn-compare:hover {
+  background: #dcecff;
+  border-color: #7fb7ff;
+}
+
+.pp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0;
+  gap: 8px;
+}
+
+.pp-card-price {
+  font-size: 17px;
+  font-weight: 900;
+  color: #1470d4;
+  letter-spacing: -0.3px;
+}
+
+.pp-card-detail {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1470d4;
+  background: #ebf4ff;
+  border: 1.5px solid #1470d4;
+  border-radius: 20px;
+  padding: 5px 14px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.pp-card:hover .pp-card-detail {
+  background: #1470d4;
+  color: #ffffff;
+}
+
+/* ── CTA Banner ───────────────────────────────────────────── */
+.pp-cta {
+  text-align: center;
+  padding: 50px 24px 70px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.pp-cta-text {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 18px;
+}
+
+.pp-cta-btn {
+  padding: 14px 36px;
+  background: #42a5f5;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.pp-cta-btn:hover {
+  background: #1e88e5;
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .pp-grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 32px 60px;
+  }
+  .pp-filters {
+    padding: 0 32px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pp-nav {
+    padding: 0 24px;
+  }
+  .pp-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 20px 50px;
+    gap: 14px;
+  }
+  .pp-filters {
+    padding: 0 20px 24px;
+  }
+  .pp-cart-link {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pp-grid {
+    grid-template-columns: 1fr;
+  }
+  .pp-hero-title {
+    font-size: 24px;
+  }
+}

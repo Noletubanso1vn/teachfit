@@ -1,0 +1,673 @@
+﻿/* ── ChatPage — Full-screen dark survey chatbot ──────────── */
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f6f8fc;
+  color: #1f2f46;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.cp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #deebf8;
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.cp-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp-header-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #1470d4, #2196f3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.cp-header-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2f46;
+}
+
+.cp-header-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #6f859f;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cp-online-dot {
+  width: 7px;
+  height: 7px;
+  background: #4caf50;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.cp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cp-user-name {
+  font-size: 13px;
+  color: #1f2f46;
+  font-weight: 700;
+}
+
+.cp-restart-btn {
+  padding: 6px 16px;
+  background: #eef5ff;
+  color: #1a4f8f;
+  border: 1px solid #bdd8f8;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cp-restart-btn:hover {
+  background: #dfefff;
+  border-color: #8ec1f3;
+  color: #0f62b8;
+}
+
+.cp-back-btn {
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cp-back-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.cp-logout-btn {
+  padding: 6px 16px;
+  background: #ffffff;
+  color: #b23a3a;
+  border: 1px solid #f1caca;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cp-logout-btn:hover {
+  background: #fff2f2;
+  border-color: #e8a3a3;
+  color: #c62828;
+}
+
+/* ── Progress Bar ────────────────────────────────────────── */
+.cp-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.cp-progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #42a5f5;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.cp-progress-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #57b4ff, #94dbff);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.cp-steps-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.cp-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: all 0.3s;
+}
+
+.cp-step-dot.step-done {
+  background: #42a5f5;
+  opacity: 0.5;
+}
+
+.cp-step-dot.step-active {
+  background: #42a5f5;
+  box-shadow: 0 0 6px rgba(66, 165, 245, 0.6);
+}
+
+/* ── Messages Area ───────────────────────────────────────── */
+.cp-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 0;
+}
+
+.cp-messages::-webkit-scrollbar {
+  width: 5px;
+}
+.cp-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cp-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+.cp-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(66, 165, 245, 0.3);
+}
+
+.cp-messages-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Individual Messages ─────────────────────────────────── */
+.cp-msg {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  animation: cpFadeIn 0.25s ease-out;
+}
+
+@keyframes cpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cp-msg.msg-user {
+  flex-direction: row-reverse;
+}
+
+.cp-msg-avatar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1470d4, #2196f3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  align-self: flex-start;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.cp-msg-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.msg-user .cp-msg-avatar {
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cp-msg-body {
+  flex: 1;
+  max-width: calc(100% - 52px);
+}
+
+.msg-user .cp-msg-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.cp-msg-bubble {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 100%;
+}
+
+.msg-bot .cp-msg-bubble {
+  background: #ffffff;
+  border: none;
+  border-radius: 4px 18px 18px 18px;
+  color: #0f2d58;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.msg-user .cp-msg-bubble {
+  background: linear-gradient(135deg, #1470d4, #2196f3);
+  border-radius: 18px 4px 18px 18px;
+  color: #fff;
+}
+
+/* ── Option Buttons ──────────────────────────────────────── */
+.cp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 420px;
+}
+
+.cp-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: left;
+}
+
+.cp-option:hover:not(.option-disabled) {
+  border-color: #42a5f5;
+  background: rgba(66, 165, 245, 0.08);
+  color: #42a5f5;
+  transform: translateX(4px);
+}
+
+.cp-option.option-selected {
+  background: rgba(66, 165, 245, 0.15);
+  border-color: #42a5f5;
+  color: #42a5f5;
+}
+
+.cp-option.option-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.option-arrow {
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.cp-confirm-btn {
+  padding: 11px 24px;
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.cp-confirm-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(66, 165, 245, 0.35);
+}
+
+.cp-confirm-btn:disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.3);
+  cursor: not-allowed;
+}
+
+/* ── Product Cards ───────────────────────────────────────── */
+.cp-products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cp-product-card {
+  display: flex;
+  gap: 14px;
+  background: #ffffff;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cp-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+}
+
+.cp-product-img {
+  width: 110px;
+  min-width: 110px;
+  height: 90px;
+  object-fit: cover;
+  background: #f0f6ff;
+}
+
+.cp-product-img-placeholder {
+  width: 110px;
+  min-width: 110px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  background: #f0f6ff;
+}
+
+.cp-product-body {
+  padding: 10px 14px 10px 0;
+  flex: 1;
+}
+
+.cp-product-rank {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1a6fd4;
+  margin-bottom: 4px;
+}
+
+.cp-product-name {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f2d58;
+  line-height: 1.4;
+}
+
+.cp-product-price {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a6fd4;
+}
+
+.cp-product-reason {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: #5a7a9a;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.cp-product-tiktok {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(66, 165, 245, 0.12);
+  color: #42a5f5;
+  border: 1px solid rgba(66, 165, 245, 0.3);
+  border-radius: 6px;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.cp-product-tiktok:hover {
+  background: rgba(66, 165, 245, 0.2);
+}
+
+/* ── Auth Gate ───────────────────────────────────────────── */
+.cp-auth-gate {
+  margin-top: 12px;
+  padding: 18px 20px;
+  background: rgba(26, 58, 110, 0.3);
+  border: 1px solid rgba(66, 165, 245, 0.25);
+  border-radius: 14px;
+  max-width: 380px;
+}
+
+.cp-auth-gate-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cp-auth-gate-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+.cp-auth-gate-btn {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #1470d4, #2196f3);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cp-auth-gate-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(26, 58, 110, 0.5);
+}
+
+/* ── Typing Indicator ────────────────────────────────────── */
+.cp-typing-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.cp-typing-dots span {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: cpBounce 1.2s infinite;
+}
+
+.cp-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cp-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cpBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* ── Text Input Area ─────────────────────────────────────── */
+.cp-input-area {
+  flex-shrink: 0;
+  padding: 12px 16px 16px;
+  background: rgba(7, 15, 31, 0.6);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cp-input-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.cp-text-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.cp-text-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.cp-text-input:focus {
+  border-color: rgba(66, 165, 245, 0.5);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.cp-text-input:disabled {
+  opacity: 0.5;
+}
+
+.cp-send-btn {
+  width: 44px;
+  height: 44px;
+  background: #42a5f5;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cp-send-btn:hover:not(:disabled) {
+  background: #1e88e5;
+  transform: scale(1.06);
+}
+
+.cp-send-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cp-input-hint {
+  max-width: 720px;
+  margin: 6px auto 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.22);
+  text-align: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .cp-header {
+    padding: 0 14px;
+  }
+  .cp-user-name {
+    display: none;
+  }
+  .cp-messages-inner {
+    padding: 0 10px;
+  }
+  .cp-product-img,
+  .cp-product-img-placeholder {
+    width: 80px;
+    min-width: 80px;
+    height: 70px;
+  }
+  .cp-input-area {
+    padding: 10px 10px 14px;
+  }
+}

@@ -1,0 +1,707 @@
+﻿/* ============================================================
+   ComparePage Styles — dark navy + gold theme
+   ============================================================ */
+
+.cmp-page {
+  min-height: 100vh;
+  background: #f6f8fc;
+  color: #1f2f46;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: 80px;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.cmp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #deebf8;
+}
+
+.cmp-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cmp-nav-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cmp-nav-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #42a5f5;
+}
+
+.cmp-nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cmp-btn-back {
+  padding: 8px 18px;
+  background: #ffffff;
+  color: #1470d4;
+  border: 1px solid #cfe2f7;
+  border-radius: 22px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-btn-back:hover {
+  background: #eef5ff;
+  color: #0f62b8;
+}
+
+.cmp-btn-chat {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #8dd5ff, #56b0ff);
+  color: #ffffff;
+  border: none;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cmp-btn-chat:hover {
+  background: linear-gradient(135deg, #9edfff, #63b9ff);
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.cmp-hero {
+  text-align: center;
+  padding: 44px 24px 28px;
+}
+
+.cmp-hero-title {
+  font-size: 32px;
+  font-weight: 900;
+  margin: 0 0 8px;
+  user-select: none;
+}
+
+.cmp-hero-sub {
+  font-size: 15px;
+  color: #6f859f;
+  margin: 0;
+  user-select: none;
+}
+
+/* ── Loading / Not Found ──────────────────────────────────── */
+.cmp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 0;
+  gap: 16px;
+  color: #7d91a8;
+}
+
+.cmp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(20, 112, 212, 0.18);
+  border-top-color: #42a5f5;
+  border-radius: 50%;
+  animation: cmp-spin 0.8s linear infinite;
+}
+
+@keyframes cmp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cmp-not-found {
+  text-align: center;
+  padding: 80px 24px;
+  color: #6f859f;
+}
+
+/* ── Product Panels ───────────────────────────────────────── */
+.cmp-panels {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  padding: 0 48px 40px;
+  flex-wrap: wrap;
+}
+
+.cmp-panel-col {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmp-panel {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border: none;
+  border-radius: 24px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  box-shadow:
+    0 8px 32px rgba(15, 60, 140, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.12);
+  transform: translateY(0);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cmp-panel:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 48px rgba(15, 60, 140, 0.3),
+    0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cmp-panel--select {
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed rgba(66, 165, 245, 0.5);
+  box-shadow: 0 4px 20px rgba(15, 60, 140, 0.12);
+}
+
+.cmp-panel-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: #90a4ae;
+}
+
+.cmp-ai-winner-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #f9a825, #fb8c00);
+  border-radius: 999px;
+  padding: 5px 13px;
+  box-shadow: 0 2px 8px rgba(251, 140, 0, 0.45);
+  letter-spacing: 0.4px;
+}
+
+.cmp-ai-winner-tag--placeholder {
+  visibility: hidden;
+}
+
+.cmp-panel-thumb {
+  width: 170px;
+  height: 130px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f0f4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(66, 133, 245, 0.12);
+}
+
+.cmp-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cmp-thumb-icon {
+  font-size: 52px;
+  opacity: 0.35;
+}
+
+.cmp-panel-cat {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e88e5;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  background: #e3f2fd;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.cmp-panel-name {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #0d1f3c;
+  margin: 0;
+}
+
+.cmp-panel-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: #e53935;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+/* ── Select icon + hint (empty B panel) ──────────────────── */
+.cmp-select-icon {
+  font-size: 44px;
+  opacity: 0.3;
+}
+
+.cmp-select-hint {
+  font-size: 13px;
+  color: #78909c;
+  margin: 0;
+}
+
+.cmp-select {
+  width: 100%;
+  padding: 10px 14px;
+  background: #f0f4ff;
+  border: 1.5px solid #90caf9;
+  border-radius: 10px;
+  color: #0d1f3c;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  margin-top: 6px;
+}
+
+.cmp-select option {
+  background: #fff;
+  color: #0d1f3c;
+}
+
+/* ── Change button (when B selected) ─────────────────────── */
+.cmp-change-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: transparent;
+  color: #78909c;
+  border: 1.5px solid #cfd8dc;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-change-btn:hover {
+  background: #f0f4ff;
+  color: #1e88e5;
+  border-color: #90caf9;
+}
+
+/* ── VS divider ───────────────────────────────────────────── */
+.cmp-vs {
+  font-size: 20px;
+  font-weight: 900;
+  color: #1e4f86;
+  align-self: center;
+  padding: 10px 14px;
+  letter-spacing: 3px;
+  background: rgba(207, 229, 255, 0.95);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+/* ── Picker card grid ─────────────────────────────────────── */
+.cmp-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 0 48px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cmp-pick-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dce8f6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-pick-card:hover {
+  background: #f3f8ff;
+  border-color: #b7d4f3;
+}
+
+.cmp-pick-card--active {
+  border-color: #42a5f5;
+  background: rgba(66, 165, 245, 0.08);
+}
+
+.cmp-pick-thumb {
+  width: 48px;
+  height: 38px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.cmp-pick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cmp-pick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cmp-pick-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2f46;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmp-pick-price {
+  font-size: 11px;
+  color: #42a5f5;
+  font-weight: 600;
+}
+
+/* ── Confirm button ───────────────────────────────────────── */
+.cmp-confirm-row {
+  text-align: center;
+  padding: 8px 0 32px;
+}
+
+.cmp-confirm-btn {
+  padding: 13px 40px;
+  background: #42a5f5;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-confirm-btn:hover {
+  background: #1e88e5;
+  transform: translateY(-2px);
+}
+
+/* ── Comparison Table ─────────────────────────────────────── */
+.cmp-table-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 32px 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow:
+    0 10px 40px rgba(15, 60, 140, 0.22),
+    0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  /* extra horizontal padding handled inside */
+  padding: 28px 32px;
+}
+
+.cmp-table-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 22px;
+  color: #0d1f3c;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cmp-table thead tr {
+  background: linear-gradient(135deg, #1e88e5 0%, #42a5f5 100%);
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #e8f0fe;
+}
+
+.cmp-th-label {
+  width: 170px;
+  text-align: left;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.cmp-th-prod {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  vertical-align: middle;
+}
+
+.cmp-th-a,
+.cmp-th-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 900;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.cmp-th-a {
+  background: #fff;
+  color: #1e88e5;
+}
+
+.cmp-th-b {
+  background: #fff;
+  color: #1e88e5;
+}
+
+.cmp-cell-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #546e7a;
+  white-space: nowrap;
+}
+
+.cmp-cell {
+  text-align: center;
+  color: #263238;
+  line-height: 1.5;
+}
+
+.cmp-cell--win {
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-weight: 800;
+  position: relative;
+}
+
+.cmp-cell--win::after {
+  content: "✓";
+  font-size: 11px;
+  margin-left: 5px;
+  opacity: 0.7;
+}
+
+.cmp-na {
+  color: #b0bec5;
+}
+
+.cmp-row:nth-child(even) td {
+  background: #f8faff;
+}
+
+.cmp-row:nth-child(even) .cmp-cell--win {
+  background: #dcedc8;
+}
+
+.cmp-row:hover td {
+  background: #eef4ff;
+}
+
+.cmp-row:hover .cmp-cell--win {
+  background: #c8e6c9;
+}
+
+/* ── AI Compare by needs ─────────────────────────────────── */
+.cmp-ai-needs-box {
+  margin-top: 24px;
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  background: #f0f7ff;
+  border-top: 3px solid #42a5f5;
+}
+
+.cmp-ai-needs-box h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #0d1f3c;
+}
+
+.cmp-ai-needs-box p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #000;
+}
+
+.cmp-ai-needs-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #90caf9;
+  outline: none;
+  background: #fff;
+  color: #263238;
+  font-size: 13px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.cmp-ai-needs-input:focus {
+  border-color: #1e88e5;
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.12);
+}
+
+.cmp-ai-needs-btn {
+  margin-top: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: none;
+  background: #42a5f5;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-ai-needs-btn:hover:not(:disabled) {
+  background: #1e88e5;
+}
+
+.cmp-ai-needs-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cmp-ai-result {
+  margin-top: 14px;
+  border-radius: 12px;
+  border-left: 4px solid #42a5f5;
+  background: #e3f2fd;
+  padding: 14px 16px;
+}
+
+.cmp-ai-result p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #0d1f3c;
+  line-height: 1.6;
+}
+
+.cmp-ai-result p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── AI CTA ───────────────────────────────────────────────── */
+.cmp-ai-cta {
+  text-align: center;
+  margin-top: 40px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #deebf8;
+  border-radius: 16px;
+}
+
+.cmp-ai-cta p {
+  font-size: 15px;
+  color: #5d7896;
+  margin: 0 0 14px;
+}
+
+.cmp-ai-btn {
+  padding: 13px 36px;
+  background: #42a5f5;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cmp-ai-btn:hover {
+  background: #1e88e5;
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cmp-nav {
+    padding: 0 20px;
+  }
+
+  .cmp-panels {
+    padding: 0 20px 24px;
+    gap: 12px;
+  }
+
+  .cmp-vs {
+    font-size: 16px;
+  }
+
+  .cmp-picker-grid {
+    padding: 0 20px 20px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .cmp-table-wrap {
+    padding: 0 16px;
+  }
+
+  .cmp-table th,
+  .cmp-table td {
+    padding: 10px 10px;
+    font-size: 12px;
+  }
+
+  .cmp-th-label {
+    width: 120px;
+  }
+}

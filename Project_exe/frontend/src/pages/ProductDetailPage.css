@@ -1,0 +1,446 @@
+﻿/* ============================================================
+   ProductDetailPage Styles — dark navy + gold theme
+   ============================================================ */
+
+.pdp-page {
+  min-height: 100vh;
+  background: #f6f8fc;
+  color: #1f2f46;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.pdp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #deebf8;
+}
+
+.pdp-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdp-nav-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.pdp-nav-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #42a5f5;
+}
+
+.pdp-nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pdp-btn-back {
+  padding: 8px 18px;
+  background: #ffffff;
+  color: #1470d4;
+  border: 1px solid #cfe2f7;
+  border-radius: 22px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pdp-btn-back:hover {
+  background: #eef5ff;
+  color: #0f62b8;
+}
+
+.pdp-btn-chat {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, #8dd5ff, #56b0ff);
+  color: #ffffff;
+  border: none;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pdp-btn-chat:hover {
+  background: linear-gradient(135deg, #9edfff, #63b9ff);
+}
+
+/* ── Breadcrumb ───────────────────────────────────────────── */
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  gap: 8px;
+  padding: 16px 60px 0;
+  font-size: 13px;
+  color: #6f859f;
+  text-shadow: none;
+}
+
+.pdp-bc-link {
+  cursor: pointer;
+  transition: color 0.2s;
+  color: #3a5f8f;
+  font-weight: 600;
+}
+
+.pdp-bc-link:hover {
+  color: #1470d4;
+}
+
+.pdp-bc-sep {
+  color: #90a4bd;
+  font-weight: 700;
+}
+
+.pdp-bc-current {
+  color: #1d3e66;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+/* ── Loading / Not Found ──────────────────────────────────── */
+.pdp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 0;
+  gap: 16px;
+  color: #6f859f;
+}
+
+.pdp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(20, 112, 212, 0.18);
+  border-top-color: #42a5f5;
+  border-radius: 50%;
+  animation: pdp-spin 0.8s linear infinite;
+}
+
+@keyframes pdp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pdp-not-found {
+  text-align: center;
+  padding: 100px 24px;
+  color: #6f859f;
+}
+
+.pdp-nf-icon {
+  font-size: 52px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.pdp-not-found h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  color: #1f2f46;
+}
+
+.pdp-not-found p {
+  margin: 0 0 24px;
+}
+
+/* ── Main Content ─────────────────────────────────────────── */
+.pdp-content {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 48px;
+  padding: 32px 60px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Left Column ──────────────────────────────────────────── */
+.pdp-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pdp-img-wrap {
+  background: linear-gradient(135deg, #ebf4ff 0%, #dbeafe 100%);
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(20, 112, 212, 0.18);
+}
+
+.pdp-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-img-placeholder {
+  font-size: 88px;
+  opacity: 0.5;
+}
+
+.pdp-tiktok-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  background: #ffffff;
+  border: 1.5px solid #d0e4f7;
+  border-radius: 12px;
+  color: #1470d4;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.pdp-tiktok-btn:hover {
+  background: #ebf4ff;
+  border-color: #1470d4;
+  color: #1470d4;
+  transform: translateY(-2px);
+}
+
+.pdp-compare-btn {
+  width: 100%;
+  padding: 13px;
+  background: #ffffff;
+  color: #1470d4;
+  border: 2px solid #1470d4;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.pdp-compare-btn:hover {
+  background: #ebf4ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(20, 112, 212, 0.18);
+}
+
+.pdp-advisor-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #1470d4, #2196f3);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 18px rgba(20, 112, 212, 0.4);
+  letter-spacing: 0.2px;
+}
+
+.pdp-advisor-btn:hover {
+  background: linear-gradient(135deg, #0d5cb6, #1470d4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(20, 112, 212, 0.5);
+}
+
+/* ── Right Column ─────────────────────────────────────────── */
+.pdp-right {
+  padding-top: 8px;
+}
+
+.pdp-cat {
+  font-size: 12px;
+  font-weight: 800;
+  color: #5f7897;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  display: block;
+  text-shadow: none;
+}
+
+.pdp-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1f2f46;
+  margin: 0 0 14px;
+  line-height: 1.25;
+  text-shadow: none;
+  user-select: none;
+}
+
+.pdp-price {
+  display: inline-block;
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1b79db, #56b5ff);
+  padding: 8px 24px;
+  border-radius: 12px;
+  margin: 0 0 22px;
+  box-shadow: 0 8px 24px rgba(17, 91, 170, 0.28);
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(17, 64, 120, 0.18);
+}
+
+.pdp-desc {
+  font-size: 15px;
+  color: #3f556f;
+  line-height: 1.75;
+  margin: 0 0 28px;
+  background: #edf5ff;
+  border-left: 3px solid #42a5f5;
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  box-shadow: 0 8px 22px rgba(17, 91, 170, 0.08);
+  text-shadow: none;
+  user-select: none;
+}
+
+/* ── Specs ────────────────────────────────────────────────── */
+.pdp-specs-section {
+  margin-bottom: 28px;
+}
+
+.pdp-section-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #2a415e;
+  margin: 0 0 14px;
+  text-shadow: none;
+  user-select: none;
+}
+
+.pdp-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pdp-spec-item {
+  background: #ffffff;
+  border: 1px solid #dce8f6;
+  border-radius: 12px;
+  padding: 14px 16px;
+  backdrop-filter: none;
+  transition: background 0.2s, border-color 0.2s;
+  box-shadow: 0 6px 18px rgba(17, 91, 170, 0.08);
+}
+
+.pdp-spec-item:hover {
+  background: #f3f8ff;
+  border-color: #bfd8f4;
+}
+
+.pdp-spec-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #7b93ad;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+  text-shadow: none;
+}
+
+.pdp-spec-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1f2f46;
+  text-shadow: none;
+}
+
+/* ── Use Cases ────────────────────────────────────────────── */
+.pdp-usecases-section {
+  margin-bottom: 20px;
+}
+
+.pdp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdp-tag {
+  padding: 6px 16px;
+  background: #ffffff;
+  color: #2e4f75;
+  border: 1.5px solid #cfe2f7;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: none;
+  text-shadow: none;
+}
+
+/* ── Hashtags ─────────────────────────────────────────────── */
+.pdp-hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pdp-hashtag {
+  font-size: 12px;
+  color: #5f7897;
+  font-weight: 600;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .pdp-content {
+    grid-template-columns: 1fr;
+    padding: 24px 32px 60px;
+  }
+  .pdp-img-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .pdp-breadcrumb {
+    justify-content: flex-start;
+    padding: 12px 32px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .pdp-nav {
+    padding: 0 20px;
+  }
+  .pdp-content {
+    padding: 20px 20px 50px;
+  }
+  .pdp-name {
+    font-size: 20px;
+  }
+  .pdp-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}

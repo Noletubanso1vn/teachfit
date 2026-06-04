@@ -1,0 +1,112 @@
+[
+  {
+    "name": "ASUS ROG Strix G16 2024",
+    "price": 35990000,
+    "category": "Laptop Gaming",
+    "description": "Laptop gaming cao cấp với màn hình 165Hz, hiệu năng mạnh mẽ cho game thủ chuyên nghiệp.",
+    "hashtags": ["gaming", "asus", "rog", "laptop"],
+    "useCases": ["gaming", "đồ họa", "lập trình"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/1",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i7 • RTX 4060 • 16GB • 512GB • IPS • 165Hz • 16\""
+  },
+  {
+    "name": "Lenovo ThinkPad X1 Carbon Gen 12",
+    "price": 42500000,
+    "category": "Laptop Văn phòng",
+    "description": "Laptop doanh nhân siêu mỏng nhẹ, pin trâu, bảo mật vân tay và nhận diện khuôn mặt.",
+    "hashtags": ["thinkpad", "lenovo", "văn phòng", "ultrabook"],
+    "useCases": ["văn phòng", "mỏng nhẹ", "pin lâu"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/2",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i7 • Intel Iris Xe • 16GB • 512GB • IPS • 60Hz • 14\""
+  },
+  {
+    "name": "Dell Inspiron 15 3520",
+    "price": 14990000,
+    "category": "Laptop Học sinh - Sinh viên",
+    "description": "Laptop phổ thông giá tốt, phù hợp học tập và công việc văn phòng cơ bản.",
+    "hashtags": ["dell", "inspiron", "sinh viên", "giá rẻ"],
+    "useCases": ["học tập", "văn phòng"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/3",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i5 • Intel Iris Xe • 8GB • 256GB • IPS • 60Hz • 15.6\""
+  },
+  {
+    "name": "Apple MacBook Pro 14 M3 Pro",
+    "price": 54900000,
+    "category": "MacBook",
+    "description": "MacBook Pro 14 inch chip M3 Pro, màn hình Liquid Retina XDR, hiệu năng vượt trội cho sáng tạo nội dung.",
+    "hashtags": ["apple", "macbook", "m3", "pro"],
+    "useCases": ["thiết kế", "đồ họa", "lập trình", "mỏng nhẹ"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/4",
+    "thumbnailUrl": "",
+    "specs": "Apple M3 Pro • Apple M3 Pro • 18GB • 512GB • OLED • 120Hz • 14\""
+  },
+  {
+    "name": "MSI Prestige 16 AI Studio",
+    "price": 47000000,
+    "category": "Laptop Đồ họa - Thiết kế",
+    "description": "Laptop chuyên đồ họa với màn hình OLED 4K, card rời RTX 4060, lý tưởng cho designer và video editor.",
+    "hashtags": ["msi", "prestige", "đồ họa", "oled"],
+    "useCases": ["thiết kế", "đồ họa", "oled"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/5",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i7 • RTX 4060 • 32GB • 1TB • OLED • 60Hz • 16\""
+  },
+  {
+    "name": "Acer Swift 14 AI",
+    "price": 22990000,
+    "category": "Laptop Mỏng nhẹ (Ultrabook)",
+    "description": "Ultrabook siêu mỏng nhẹ chỉ 1.2kg, pin 12 giờ, màn hình OLED 2.8K sắc nét.",
+    "hashtags": ["acer", "swift", "ultrabook", "mỏng nhẹ"],
+    "useCases": ["mỏng nhẹ", "pin lâu", "văn phòng", "học tập"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/6",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i5 • Intel Iris Xe • 16GB • 512GB • OLED • 60Hz • 14\""
+  },
+  {
+    "name": "ASUS Vivobook 15 OLED",
+    "price": 17990000,
+    "category": "Laptop Học sinh - Sinh viên",
+    "description": "Laptop màn hình OLED giá tầm trung, hiệu năng ổn định, thiết kế trẻ trung.",
+    "hashtags": ["asus", "vivobook", "oled", "sinh viên"],
+    "useCases": ["học tập", "oled", "văn phòng"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/7",
+    "thumbnailUrl": "",
+    "specs": "AMD Ryzen 5 • AMD Radeon RX • 8GB • 512GB • OLED • 60Hz • 15.6\""
+  },
+  {
+    "name": "HP Pavilion Gaming 15",
+    "price": 20990000,
+    "category": "Laptop Gaming",
+    "description": "Laptop gaming tầm trung, card GTX 1650, phù hợp game thủ mới bắt đầu.",
+    "hashtags": ["hp", "pavilion", "gaming", "gtx"],
+    "useCases": ["gaming", "học tập"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/8",
+    "thumbnailUrl": "",
+    "specs": "Intel Core i5 • GTX 1650 • 8GB • 512GB • IPS • 144Hz • 15.6\""
+  },
+  {
+    "name": "Lenovo IdeaPad Slim 5 Pro",
+    "price": 19990000,
+    "category": "Laptop Lập trình",
+    "description": "Laptop lập trình hiệu năng cao, màn hình 2K sắc nét, bàn phím thoải mái khi code nhiều giờ.",
+    "hashtags": ["lenovo", "ideapad", "lập trình", "dev"],
+    "useCases": ["lập trình", "văn phòng", "học tập"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/9",
+    "thumbnailUrl": "",
+    "specs": "AMD Ryzen 7 • AMD Radeon RX • 16GB • 512GB • IPS • 120Hz • 16\""
+  },
+  {
+    "name": "Apple MacBook Air 13 M2",
+    "price": 28900000,
+    "category": "MacBook",
+    "description": "MacBook Air mỏng nhẹ nhất của Apple, chip M2 tiết kiệm điện, pin cả ngày, không ồn.",
+    "hashtags": ["apple", "macbook", "air", "m2"],
+    "useCases": ["mỏng nhẹ", "pin lâu", "học tập", "văn phòng"],
+    "tiktokVideoUrl": "https://www.tiktok.com/@teckfit/video/10",
+    "thumbnailUrl": "",
+    "specs": "Apple M2 • Apple M2 • 8GB • 256GB • IPS • 60Hz • 13.3\""
+  }
+]

@@ -1,0 +1,35 @@
+/* ── Category Management — extends Products Management styles ── */
+
+/* Category name cell */
+.cat-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-dot-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Inline delete confirm row */
+.cat-delete-confirm-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #374151;
+  padding: 4px 0;
+}
+
+.cat-delete-confirm-inline strong {
+  color: #1f2937;
+}
+
+.cat-confirm-del-btn {
+  background-color: #ef4444 !important;
+}
+
+.cat-confirm-del-btn:hover {
+  background-color: #dc2626 !important;
+}
